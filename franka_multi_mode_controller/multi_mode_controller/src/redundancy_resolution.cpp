@@ -448,7 +448,7 @@ VectorXd ManipulabilityGradient(const VectorXd& Q, bool isRightArm) {
     for (int i = 0; i < 7; ++i) {   // count for all joint number of the right or left arm. 
         // Perturb joint angle by epsilon
         VectorXd Q_epsilon = Q;
-        Q_epsilon(i + starting_index) = Q_epsilon(i + starting_index) + epsilon;
+        Q_epsilon((int)(i + starting_index)) = Q_epsilon((int)(i + starting_index)) + epsilon;
 
         // Compute manipulability at perturbed joint state
         MatrixXd J_epsilon = JacobArm(Q_epsilon,7,isRightArm);
@@ -484,10 +484,10 @@ VectorXd JointLimitPotentialGradient(const VectorXd& Q, bool isRightArm) {
 
     // Calculate qtilda for the current q
     for (int i = 0; i <  7; ++i) {
-        if (Q(i + starting_index) > qmax(i) - delta) {
-            qtilda(i) = Q(i + starting_index) - (qmax(i) - delta);
-        } else if (Q(i + starting_index) < qmin(i) + delta) {
-            qtilda(i) = Q(i + starting_index) - (qmin(i) + delta);
+        if (Q((int)(i + starting_index)) > qmax(i) - delta) {
+            qtilda(i) = Q((int)(i + starting_index)) - (qmax(i) - delta);
+        } else if (Q((int)(i + starting_index)) < qmin(i) + delta) {
+            qtilda(i) = Q((int)(i + starting_index)) - (qmin(i) + delta);
         }
         // qtilda(i) is 0 when not within delta range of limits
     }
@@ -498,15 +498,15 @@ VectorXd JointLimitPotentialGradient(const VectorXd& Q, bool isRightArm) {
     // Numerically derive the gradient
     for (int i = 0; i < 7 ; ++i) {
         VectorXd Q_epsilon = Q;
-        Q_epsilon(i + starting_index) += epsilon;
+        Q_epsilon((int)(i + starting_index)) += epsilon;
 
         // Calculate qtilda for Q_epsilon
         VectorXd qtilda_epsilon = VectorXd::Zero(7);
         for (int j = 0; j < 7; ++j) {
-            if (Q_epsilon(j + starting_index) > qmax(j) - delta) {
-                qtilda_epsilon(j) = Q_epsilon(j + starting_index) - (qmax(j) - delta);
-            } else if (Q_epsilon(j + starting_index) < qmin(j) + delta) {
-                qtilda_epsilon(j) = Q_epsilon(j + starting_index) - (qmin(j) + delta);
+            if (Q_epsilon((int)(j + starting_index)) > qmax(j) - delta) {
+                qtilda_epsilon(j) = Q_epsilon((int)(j + starting_index)) - (qmax(j) - delta);
+            } else if (Q_epsilon((int)(j + starting_index)) < qmin(j) + delta) {
+                qtilda_epsilon(j) = Q_epsilon((int)(j + starting_index)) - (qmin(j) + delta);
             }
              // is 0 when not within delta range of limits
         }
@@ -544,7 +544,7 @@ VectorXd CollisionAvoidanceGradient(const VectorXd& Q, const bool isRightArm) {
     // Numerically derive the gradient
     for (int i = 0; i < 7; ++i) {
         VectorXd Q_epsilon = Q;
-        Q_epsilon(i + starting_index) += epsilon;
+        Q_epsilon((int)(i + starting_index)) += epsilon;
 
         // Calculate minimum distances for Q_epsilon
         VectorXd minDistances_epsilon = CollisionAvoidanceDistances(Q_epsilon, isRightArm);

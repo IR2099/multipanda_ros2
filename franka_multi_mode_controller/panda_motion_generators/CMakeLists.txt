@@ -34,39 +34,18 @@ endforeach()
 # Base library
 add_library(${PROJECT_NAME} SHARED
   src/panda_poly_c2_joint_motion_generator.cpp
-  src/panda_dq_c1_cartesian_motion_generator.cpp
 )
 
 ament_target_dependencies(${PROJECT_NAME} PUBLIC
 ${THIS_PACKAGE_INCLUDE_DEPENDS}
 )
 
-target_link_libraries(panda_motion_generators PUBLIC
-  dqrobotics
-)
 
 target_include_directories(
         ${PROJECT_NAME}
         PUBLIC
         include
         ${EIGEN3_INCLUDE_DIRS}
-)
-# Cartesian motion generator
-add_executable(panda_dq_c1_cartesian_motion_generator_node
-  src/panda_dq_c1_cartesian_motion_generator_node.cpp
-)
-
-target_include_directories(panda_dq_c1_cartesian_motion_generator_node
-  PUBLIC
-  include
-)
-
-target_link_libraries(panda_dq_c1_cartesian_motion_generator_node
-  panda_motion_generators
-)
-
-ament_target_dependencies(panda_dq_c1_cartesian_motion_generator_node
-  ${THIS_PACKAGE_INCLUDE_DEPENDS}
 )
 
 # Joint motion generator
@@ -106,17 +85,6 @@ ament_target_dependencies(panda_to_init_pose_client
   "multi_mode_control_msgs"
 )
 
-# Cartesian motion generator testing client
-add_executable(panda_dq_c1_cartesian_motion_generator_client
-  src/panda_dq_c1_cartesian_motion_generator_client.cpp)
-ament_target_dependencies(panda_dq_c1_cartesian_motion_generator_client
-  "rclcpp"
-  "rclcpp_action"
-  "panda_motion_generator_msgs"
-  "tf2"
-  "tf2_ros"
-  "geometry_msgs"
-)
 
 # Installation
 install(TARGETS 
@@ -128,9 +96,7 @@ install(TARGETS
 # for ros2 run to find the executable
 install(TARGETS 
   panda_poly_c2_joint_motion_generator_node
-  panda_dq_c1_cartesian_motion_generator_node
   panda_poly_c2_joint_motion_generator_client
-  panda_dq_c1_cartesian_motion_generator_client
   panda_to_init_pose_client
   DESTINATION lib/${PROJECT_NAME}
 )

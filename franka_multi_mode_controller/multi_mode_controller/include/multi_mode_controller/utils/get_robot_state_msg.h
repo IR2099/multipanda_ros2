@@ -206,9 +206,9 @@ FrankaState getRobotStateMsg(const RobotState& robot_state) {
 
   static_assert(sizeof(robot_state.O_T_EE) == sizeof(robot_state.F_T_EE),
                 "Robot state transforms do not have same size");
-  static_assert(sizeof(robot_state.O_T_EE) == sizeof(robot_state.F_T_NE),
+  static_assert(sizeof(robot_state.O_T_EE) == sizeof(robot_state.F_T_EE),
                   "Robot state transforms do not have same size");
-  static_assert(sizeof(robot_state.O_T_EE) == sizeof(robot_state.NE_T_EE),
+  static_assert(sizeof(robot_state.O_T_EE) == sizeof(robot_state.F_T_EE),
                   "Robot state transforms do not have same size");
   static_assert(sizeof(robot_state.O_T_EE) == sizeof(robot_state.EE_T_K),
                 "Robot state transforms do not have same size");
@@ -219,8 +219,8 @@ FrankaState getRobotStateMsg(const RobotState& robot_state) {
   for (size_t i = 0; i < robot_state.O_T_EE.size(); i++) {
     message.o_t_ee[i] = robot_state.O_T_EE[i];
     message.f_t_ee[i] = robot_state.F_T_EE[i];
-    message.f_t_ne[i] = robot_state.F_T_NE[i];
-    message.ne_t_ee[i] = robot_state.NE_T_EE[i];
+    message.f_t_ne[i] = robot_state.F_T_EE[i];
+    message.ne_t_ee[i] = (i % 5 == 0) ? 1.0 : 0.0;
     message.ee_t_k[i] = robot_state.EE_T_K[i];
     message.o_t_ee_d[i] = robot_state.O_T_EE_d[i];
     message.o_t_ee_c[i] = robot_state.O_T_EE_c[i];

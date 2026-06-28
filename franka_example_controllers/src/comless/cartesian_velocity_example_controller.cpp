@@ -27,12 +27,12 @@ controller_interface::InterfaceConfiguration
 CartesianVelocityExampleController::command_interface_configuration() const {
   controller_interface::InterfaceConfiguration config;
   config.type = controller_interface::interface_configuration_type::INDIVIDUAL;
-  config.names.push_back("ee_cartesian_velocity/tx");
-  config.names.push_back("ee_cartesian_velocity/ty");
-  config.names.push_back("ee_cartesian_velocity/tz");
-  config.names.push_back("ee_cartesian_velocity/omega_x");
-  config.names.push_back("ee_cartesian_velocity/omega_y");
-  config.names.push_back("ee_cartesian_velocity/omega_z");
+  config.names.push_back(arm_id_ + "_ee_cartesian_velocity/tx");
+  config.names.push_back(arm_id_ + "_ee_cartesian_velocity/ty");
+  config.names.push_back(arm_id_ + "_ee_cartesian_velocity/tz");
+  config.names.push_back(arm_id_ + "_ee_cartesian_velocity/omega_x");
+  config.names.push_back(arm_id_ + "_ee_cartesian_velocity/omega_y");
+  config.names.push_back(arm_id_ + "_ee_cartesian_velocity/omega_z");
 
   return config;
 }
@@ -42,10 +42,10 @@ CartesianVelocityExampleController::state_interface_configuration() const {
   controller_interface::InterfaceConfiguration config;
   config.type = controller_interface::interface_configuration_type::INDIVIDUAL;
   for (int i = 1; i < 10; ++i) {
-    config.names.push_back("ee_cartesian_velocity/0" + std::to_string(i));
+    config.names.push_back(arm_id_ + "_ee_cartesian_velocity/0" + std::to_string(i));
   }
   for (int i = 10; i < 16; ++i) {
-    config.names.push_back("ee_cartesian_velocity/" + std::to_string(i));
+    config.names.push_back(arm_id_ + "_ee_cartesian_velocity/" + std::to_string(i));
   }
   
   return config;

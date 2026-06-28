@@ -4,6 +4,12 @@
 <img src="docs/images/dual_sim.png" alt=""   height="250">
 <img src="docs/images/garmi_sim.png" alt=""  height="250">
 
+> **⚙️ Legacy Panda firmware 3.0.x (libfranka 0.7.1):** upstream targets libfranka
+> 0.9.2 (firmware 4.2.x). If your Panda is on **firmware 3.0.x** and cannot be
+> upgraded, this branch builds and runs against **libfranka 0.7.1 / FCI protocol 3**.
+> See **[docs/legacy_panda_firmware_3.md](./docs/legacy_panda_firmware_3.md)** —
+> verified on a real Panda (firmware 3.0.3, Ubuntu 22.04, ROS 2 Humble).
+
 This project implements most features from the original `franka_ros` repository in ROS2 Humble, specifically for the Franka Emika Robot (Panda).
 This project significantly expands upon the original `franka_ros2` from the company, who dropped the support for the Pandas.
 
